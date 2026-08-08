@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BG Remover</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="/logo.png" alt="Logo" class="logo-img" width="32" height="32">
+      <h1>BG Remover</h1>
+    </div>
+    <nav class="header-actions">
+      <a href="https://github.com/Parithosh-Varma/svgcompiler" target="_blank" rel="noopener noreferrer" class="btn icon-btn" title="GitHub">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+      </a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme">
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="tools-panel">
+      <div class="panel-toolbar">
+        <div class="tab active">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          Tools
+        </div>
+      </div>
+      <div class="tools-content">
+        <div class="tool-section">
+          <label class="tool-label">Tolerance</label>
+          <div class="slider-row">
+            <input type="range" id="tolerance" min="1" max="100" value="30" class="slider">
+            <span id="toleranceVal" class="slider-val">30</span>
+          </div>
+        </div>
+        <div class="tool-section">
+          <label class="tool-label">Edge Blur</label>
+          <div class="slider-row">
+            <input type="range" id="edgeBlur" min="0" max="10" value="1" class="slider">
+            <span id="edgeBlurVal" class="slider-val">1</span>
+          </div>
+        </div>
+        <div class="tool-section">
+          <label class="tool-label">Target Color</label>
+          <div class="color-row">
+            <div id="colorPreview" class="color-swatch"></div>
+            <span id="colorHex" class="color-hex">#000000</span>
+            <button id="pickColorBtn" class="btn-sm">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l20 20M16.5 16.5L7.5 7.5M16.5 16.5A4.5 4.5 0 0112 20a4.5 4.5 0 01-4.5-4.5c0-1.2.5-2.3 1.3-3.1L16.5 16.5z"/></svg>
+              Pick
+            </button>
+          </div>
+        </div>
+        <div class="tool-section">
+          <button id="removeBtn" class="btn primary full-width" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Remove Background
+          </button>
+        </div>
+        <div class="tool-section">
+          <button id="resetBtn" class="btn ghost full-width" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="1,4 1,10 7,10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+            Reset
+          </button>
+        </div>
+        <div class="tool-section">
+          <button id="downloadBtn" class="btn full-width" disabled>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PNG
+          </button>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="imgSize" class="status-item">No image</span>
+        <span id="processedInfo" class="status-item"></span>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="canvas-panel">
+      <div class="panel-toolbar">
+        <div class="tab active" id="tabOriginal">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          Original
+        </div>
+        <div class="tab" id="tabResult">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20,6 9,17 4,12"/></svg>
+          Result
+        </div>
+        <div class="toolbar-right">
+          <span id="stats" class="stats-badge"></span>
+        </div>
+      </div>
+      <div class="canvas-area" id="canvasContainer">
+        <div id="dropZone" class="drop-zone">
+          <svg class="drop-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17,8 12,3 7,8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span class="drop-text">Drop image here or click to upload</span>
+          <span class="drop-hint">PNG, JPG, WebP, GIF</span>
+          <input type="file" id="fileInput" accept="image/*" hidden>
+        </div>
+        <canvas id="originalCanvas" class="hidden"></canvas>
+        <canvas id="resultCanvas" class="hidden"></canvas>
+        <div id="colorPickerOverlay" class="color-picker-overlay hidden">
+          <div class="picker-hint">Click on the image to pick a color</div>
+        </div>
+      </div>
+      <div class="status-bar">
+        <span id="cursorPos" class="status-item"></span>
+        <span class="status-item">Click to pick color</span>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="remover.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
