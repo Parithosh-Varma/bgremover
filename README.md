@@ -16,7 +16,7 @@ Open `index.html` in a browser, drop an image, and hit **Remove Background**.
 
 ## Deployed
 
-**Live:** https://candid-platypus-480bd7.netlify.app
+**Live:** https://bgremoval-tool.netlify.app
 
 ## License
 
